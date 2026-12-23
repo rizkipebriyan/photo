@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yann Studio | Photo Booth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="booth.css">
+</head>
+<body>
+
+  <div class="decoration deco-one">✿</div>
+  <div class="decoration deco-two">♡</div>
+  <div class="decoration deco-three">✧</div>
+  <div class="decoration deco-four">୨୧</div>
+
+  <nav class="navbar">
+    <a class="brand" href="#">YANN<span>STUDIO.</span></a>
+    <span class="nav-tag">YOUR LITTLE PHOTO CORNER ♡</span>
+  </nav>
+
+  <main class="container">
+
+    <section class="hero">
+      <div class="hero-label">✦ A LITTLE PLACE FOR YOUR MEMORIES ✦</div>
+      <h1>Smile, Pose & <em>Shine!</em></h1>
+      <p>
+        Capture your cutest moments and turn them
+        into something unforgettable.
+      </p>
+      <div class="hero-stickers">🎀 ✨ 🌷 🩷</div>
+    </section>
+
+    <section class="studio">
+
+      <div class="panel camera-panel">
+        <div class="panel-heading">
+          <div>
+            <span class="number">01</span>
+            <h2>CAMERA STUDIO</h2>
+          </div>
+          <span class="live">● LIVE</span>
+        </div>
+
+        <div class="camera-wrap">
+          <video id="video" autoplay playsinline muted></video>
+          <div class="camera-placeholder" id="placeholder">
+            <span>📷</span>
+            <p>Your camera is waiting...</p>
+            <small>Open your camera to begin</small>
+          </div>
+
+          <div class="camera-frame"></div>
+          <div id="countdown"></div>
+        </div>
+
+        <div class="camera-buttons">
+          <button id="startBtn" class="btn btn-light">
+            📷 Open Camera
+          </button>
+          <button id="captureBtn" class="btn btn-pink" disabled>
+            Take Your Photos ♡
+          </button>
+        </div>
+
+        <p class="camera-note">
+          Get ready! We'll take 3 lovely pictures.
+        </p>
+      </div>
+
+      <div class="panel result-panel">
+        <div class="panel-heading">
+          <div>
+            <span class="number">02</span>
+            <h2>YOUR PHOTO STRIP</h2>
+          </div>
+          <span id="counter" class="counter">0 / 3</span>
+        </div>
+
+        <div class="result-background">
+          <canvas id="resultCanvas"></canvas>
+          <div id="empty">
+            <span>🎀</span>
+            <p>Your masterpiece will appear here!</p>
+          </div>
+        </div>
+
+        <div class="result-buttons">
+          <button id="downloadBtn" class="btn btn-pink" disabled>
+            ↓ Save My Photos
+          </button>
+          <button id="resetBtn" class="btn btn-light">
+            ↻ Retake
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="panel customize">
+      <div class="panel-heading">
+        <div>
+          <span class="number">03</span>
+          <h2>MAKE IT YOURS</h2>
+        </div>
+        <span class="tiny-heart">♡</span>
+      </div>
+
+      <div class="custom-grid">
+
+        <div class="field">
+          <label>PHOTO FILTER</label>
+          <select id="filter">
+            <option value="natural">Natural</option>
+            <option value="vintage">Vintage Film</option>
+            <option value="pink">Soft Pink</option>
+            <option value="dreamy">Dreamy Glow</option>
+            <option value="bw">Black & White</option>
+            <option value="warm">Warm Sunset</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>FRAME COLOR</label>
+          <select id="frame">
+            <option value="white">Classic White</option>
+            <option value="pink">Baby Pink</option>
+            <option value="lavender">Lavender</option>
+            <option value="peach">Peach Cream</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>STICKER DECORATION</label>
+          <select id="sticker">
+            <option value="bow">🎀 Cute Bows</option>
+            <option value="heart">♡ Sweet Hearts</option>
+            <option value="flower">🌷 Flowers</option>
+            <option value="star">✧ Sparkles</option>
+            <option value="bunny">🐰 Bunny</option>
+            <option value="none">No Sticker</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>PHOTO LAYOUT</label>
+          <select id="layout">
+            <option value="3">3 Photos Vertical</option>
+            <option value="4">4 Photos Vertical</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label>YOUR LITTLE MESSAGE</label>
+          <input id="caption" type="text"
+            maxlength="32" placeholder="e.g. best day ever ♡">
+        </div>
+
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-decoration">୨୧ ───────── ♡ ───────── ୨୧</div>
+      <p>MADE WITH LOVE & A LITTLE BIT OF GLITTER</p>
+      <small>YANN STUDIO © 2026</small>
+    </footer>
+
+  </main>
+
+  <div id="flash"></div>
+  <div id="toast" role="status"></div>
+
+  <script src="booth.js"></script>
+</body>
+</html>
